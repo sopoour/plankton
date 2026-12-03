@@ -36,7 +36,7 @@ class DocumentApp extends Document {
 
   render() {
     return (
-      <Html lang="en">
+      <Html lang="de">
         <Head />
         <body>
           <Main />
