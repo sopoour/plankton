@@ -7,7 +7,6 @@ import useSWR from 'swr';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import MarkdownConfig from '@app/components/MarkdownConfig';
-import { subheader } from '@app/styles/fonts/fonts';
 import { useMedia } from '@app/hooks/useMedia';
 import { Breakpoints } from '@app/styles/media';
 import SectionHeader from '@app/components/SectionHeader';
@@ -58,28 +57,6 @@ const ContentOverlay = styled.div`
   `}
 `;
 
-const StatsGrid = styled.div`
-  display: flex;
-  row-gap: 8px;
-  column-gap: 16px;
-  margin-top: 1rem;
-  flex-wrap: wrap;
-  justify-content: center;
-`;
-
-const Value = styled.span`
-  font-family: ${subheader.style.fontFamily};
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.colors.accent.green};
-  text-transform: lowercase;
-  font-weight: 700;
-  text-shadow:
-    0 0 4px rgba(0, 0, 0, 0.95),
-    0 1px 8px rgba(0, 0, 0, 0.8),
-    0 0 15px rgba(10, 30, 15, 0.9),
-    rgba(0, 180, 75, 0.6);
-`;
-
 const Markdown = styled(MarkdownConfig)`
   p {
     line-height: 1.75;
@@ -121,11 +98,6 @@ const About: FC = () => {
       <ContentOverlay id="textContainer">
         <SectionHeader>&#47;&#47; ABOUT_US</SectionHeader>
         <Markdown content={data?.about as string} />
-        <StatsGrid>
-          {data?.aboutTag?.map((tag) => (
-            <Value key={tag}>[{tag}]</Value>
-          ))}
-        </StatsGrid>
       </ContentOverlay>
     </section>
   );
