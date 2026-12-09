@@ -8,7 +8,7 @@ import { Generell } from '@app/services/graphql/types';
 import LoadingSkeletonGeneral from '../LoadingSkeletonGeneral.tsx';
 
 const MarkdownConfigAdjust = styled(MarkdownConfig)`
-  margin-top: 64px;
+  margin-top: 32px;
 
   h1 {
     font-size: 32px;
@@ -22,6 +22,7 @@ const MarkdownConfigAdjust = styled(MarkdownConfig)`
   }
 
   ${({ theme }) => theme.media('sm')`
+  margin-top: 120px;
      h1 {
       font-size: 56px;
      }
@@ -50,7 +51,7 @@ const LegalPagesLayout: FC<Props> = ({ id }) => {
     return <LoadingSkeletonGeneral />;
   }
   return (
-    <Section id={id}>
+    <Section id={id} style={{ padding: '64px 24px' }}>
       <MarkdownConfigAdjust content={generalContentData?.[id] ?? ''} />
     </Section>
   );

@@ -72,17 +72,13 @@ const Footer: FC = () => {
     <FooterWrapper>
       <FooterContent>
         <FooterRowTop>
-          <Anchor href="/bsp1">Beispiel-1</Anchor>
+          <Anchor href="/impressum">Impressum</Anchor>
           <Typography> | </Typography>
-          <Anchor href="/bsp2">Beispiel-2</Anchor>
-          <Typography> | </Typography>
-          <Anchor href="/bsp3">Beispiel-2</Anchor>
-          <Typography> | </Typography>
-          <Anchor href="/bsp4">Beispiel-4</Anchor>
+          <Anchor href="/datenschutz">Datenschutz</Anchor>
         </FooterRowTop>
         <FooterRowBottom>
           <Typography fontSize="12px" fontSizeSm="14px">
-            © {currentYear} BRAND.
+            © {currentYear} PLANKTON.
           </Typography>
           <Typography fontSize="12px" fontSizeSm="14px">
             Entwickelt von{' '}
