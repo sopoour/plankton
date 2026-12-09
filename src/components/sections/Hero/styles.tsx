@@ -8,7 +8,7 @@ export const BackgroundVideo = styled.video`
   top: 0;
   left: 0;
   width: 100%;
-  height: 100vh;
+  height: 100dvh;
   object-fit: cover;
   z-index: 0;
   overflow-x: hidden;
@@ -18,6 +18,7 @@ export const BackgroundVideo = styled.video`
 
   ${(props) => props.theme.media('sm')`
     width: 100vw;
+    height: 100vh;
   `}
 `;
 
@@ -106,6 +107,7 @@ export const Logo = styled.svg`
 
 export const HeroSection = styled(Section)`
   overflow: hidden;
+  height: 100dvh;
   ${({ theme }) => theme.media('sm')`
     overflow: visible;
   `}
