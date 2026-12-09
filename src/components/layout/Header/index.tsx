@@ -2,7 +2,7 @@ import React from 'react';
 import { css, styled } from 'styled-components';
 import { gsap } from 'gsap';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
-import { desktopOnly, flexColumn, flexRow, mobileOnly } from '@app/styles/mixins';
+import { flexColumn, mobileOnly } from '@app/styles/mixins';
 import useSidebar from '@app/hooks/useSidebar';
 import Logo from '@app/assets/logo.png';
 import Image from 'next/image';
@@ -11,18 +11,19 @@ import { useRouter } from 'next/router';
 import { useMedia } from '@app/hooks/useMedia';
 import { Breakpoints } from '@app/styles/media';
 import { animateScroll } from 'react-scroll';
+import Navigation from '../Navigation';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const HEADER_HEIGHT = 72;
+export const HEADER_HEIGHT = 140;
+const HEADER_HEIGHT_MOBILE = 64;
 
 const HeaderWrapper = styled.div<{ $isHome: boolean }>`
   display: flex;
   position: fixed;
-  opacity: 0;
   top: -1px;
   z-index: 5;
-  min-height: ${HEADER_HEIGHT}px;
+  min-height: ${HEADER_HEIGHT_MOBILE}px;
   padding: 8px 20px;
   justify-content: space-between;
   align-items: center;
@@ -33,13 +34,18 @@ const HeaderWrapper = styled.div<{ $isHome: boolean }>`
   backdrop-filter: ${({ theme }) => theme.filters.backdrop};
 
   ${({ $isHome }) =>
-    !$isHome &&
-    css`
-      opacity: 1;
-    `}
+    $isHome
+      ? css`
+          opacity: 0;
+        `
+      : css`
+          opacity: 1;
+        `}
 
   ${({ theme }) => theme.media('md')`
-    padding: 8px 24px;
+    padding: 12px 24px;
+    flex-direction: column;
+    min-height: ${HEADER_HEIGHT}px;
   `}
 `;
 
@@ -93,15 +99,6 @@ const BurgerMenu = styled.button`
   `}
 `;
 
-const Navigation = styled.div`
-  display: none;
-
-  ${({ theme }) => theme.media('md')`
-    ${flexRow}
-    gap: 12px;
-  `}
-`;
-
 const LogoMobile = styled(Image)`
   ${mobileOnly};
   aspect-ratio: 16/9;
@@ -114,11 +111,18 @@ const DesktopLinkContainer = styled(LinkContainer)`
   `}
 `;
 
+export const NavigationDesktop = styled(Navigation)`
+  display: none;
+  ${({ theme }) => theme.media('sm')`
+    display: flex;
+  `}
+`;
+
 const Header: React.FC = () => {
   const { open, setOpen } = useSidebar((state) => state);
   const router = useRouter();
 
-  const isHome = router.pathname === '';
+  const isHome = router.pathname === '/';
   const isDesktop = useMedia(Breakpoints.sm);
 
   return (
@@ -134,10 +138,7 @@ const Header: React.FC = () => {
           router.replace('/');
         }}
       />
-      <Navigation>
-        <div>Item 1</div>
-        <div>Item 2</div>
-      </Navigation>
+      <NavigationDesktop />
       {!isHome && isDesktop && (
         <Image
           src={Logo.src}
@@ -145,9 +146,14 @@ const Header: React.FC = () => {
           height={Logo.height / 4.5}
           sizes="(max-width: 768px) 100vw"
           alt="Logo"
+          style={{ cursor: 'pointer' }}
+          onClick={() => {
+            animateScroll.scrollTo(0, { smooth: true, duration: 800 });
+            router.replace('/');
+          }}
         />
       )}
-      <DesktopLinkContainer />
+      <DesktopLinkContainer size="small" />
       <BurgerMenu onClick={setOpen} id="burger-menu">
         <Line $isActive={open} />
         <Line $isActive={open} />

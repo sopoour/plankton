@@ -116,12 +116,13 @@ const Contact: FC = () => {
               </Typography>
             )}
           </FormContainer>
-          <Flex gap={'28px'} direction={'column'} align={{ base: 'center' }}>
+          <Flex gap={{ base: '16px', sm: '28px' }} direction={'column'} align={{ base: 'center' }}>
             <ContactSideTitle
               fontSize="24px"
               type="wallpoet"
               color={theme.colors.fg.default}
               as={'h3'}
+              $textalign="center"
             >
               Oder erreiche uns unter
             </ContactSideTitle>

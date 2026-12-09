@@ -14,6 +14,7 @@ const MaxWidthContainer = styled.section<{ $maxWidth?: number }>`
   min-height: unset;
   padding: 32px ${maxContainerPadding.mobile}px;
   max-width: ${({ $maxWidth }) => $maxWidth || 1000}px;
+  justify-content: center;
 
   ${(props) => props.theme.media('sm')`
     padding: 40px ${maxContainerPadding.desktop}px;

@@ -83,7 +83,7 @@ const useHeroAnimation = () => {
           '#logo',
           {
             duration: 3,
-            y: '-41.5vh',
+            y: '-37vh',
             scale: 0.45,
             xPercent: isDesktopSm ? 0 : '-29',
             ease: 'power2.out',

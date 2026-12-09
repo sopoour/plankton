@@ -6,11 +6,12 @@ import Section from '@app/components/layout/Section';
 
 export const ContactContainer = styled.div`
   ${flexColumn};
-  gap: 64px;
+  gap: 32px;
   align-items: center;
 
   ${({ theme }) => theme.media('sm')`
       ${flexRow};
+      gap: 64px;
     `}
 `;
 
@@ -74,10 +75,13 @@ export const ContactSideTitle = styled(Typography)`
 `;
 
 export const ContactSection = styled(Section)`
-  gap: 32px;
+  gap: 36px;
   align-items: center;
+  padding-bottom: 40px;
+  padding-top: 40px;
 
   ${({ theme }) => theme.media('sm')`
-      gap: 40px;
+      gap: 48px;
+      padding: 
     `}
 `;

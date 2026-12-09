@@ -15,6 +15,7 @@ import { flexColumn, flexRow } from '@app/styles/mixins';
 import Concerts from '@app/components/sections/Concerts';
 import Releases from '@app/components/sections/Releases';
 import Contact from '@app/components/sections/Contact';
+import { useHomeTimelineStore } from '@app/hooks/useHomeTimeLineStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,7 +58,7 @@ const Viewport = styled.div`
 const Home: NextPage = () => {
   const { data, isLoading } = useSWR<Video[] | null>('/api/videos', fetcher);
   const isDesktop = useMedia(Breakpoints.sm);
-
+  const setMainTimeline = useHomeTimelineStore((state) => state.setMainTimeline);
   useEffect(() => {
     if (isLoading) return;
     if (isDesktop) {
@@ -68,7 +69,7 @@ const Home: NextPage = () => {
             trigger: '#outerwrapper',
             start: 'top 10%',
             end: 'bottom bottom', // Nutzt die volle Höhe von OuterWrapper (300vh)
-            endTrigger: '#concerts', // important so that the next section goes over it
+            endTrigger: '#konzerte', // important so that the next section goes over it
             scrub: 1,
             pin: '#pinned-section',
             pinSpacing: true,
@@ -88,6 +89,7 @@ const Home: NextPage = () => {
             ease: 'none',
           },
         )
+
           .fromTo(
             '#textContainer',
             {
@@ -101,15 +103,18 @@ const Home: NextPage = () => {
               ease: 'power2.out',
             },
           )
+          .addLabel('about')
           .to('#textContainer', { y: -120, autoAlpha: 0, duration: 1, ease: 'power2.out' })
 
           // VIDEOS
           .to('#bgImg', { filter: 'brightness(0.3) blur(8px)', scale: 0.7, duration: 1 })
+
           .fromTo(
             '#videos-header',
             { y: 50, autoAlpha: 0, duration: 0.5 },
             { y: 0, autoAlpha: 1, duration: 0.5 },
-          );
+          )
+          .addLabel('videos');
 
         videoCards.forEach((card, index) => {
           const isLeft = index % 3 === 0;
@@ -147,11 +152,16 @@ const Home: NextPage = () => {
         tl.to('#videos', {
           duration: 1.5,
         });
+
+        setMainTimeline(tl);
       });
 
-      return () => ctx.revert();
+      return () => {
+        setMainTimeline(null);
+        ctx.revert();
+      };
     }
-  }, [isLoading, isDesktop]);
+  }, [isLoading, isDesktop, setMainTimeline]);
 
   return (
     <Root>
