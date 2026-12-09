@@ -2,23 +2,28 @@ import React from 'react';
 import { css, styled } from 'styled-components';
 import { gsap } from 'gsap';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
-import { flexColumn, flexRow, mobileOnly } from '@app/styles/mixins';
+import { desktopOnly, flexColumn, flexRow, mobileOnly } from '@app/styles/mixins';
 import useSidebar from '@app/hooks/useSidebar';
 import Logo from '@app/assets/logo.png';
 import Image from 'next/image';
+import LinkContainer from '@app/components/LinkContainer';
+import { useRouter } from 'next/router';
+import { useMedia } from '@app/hooks/useMedia';
+import { Breakpoints } from '@app/styles/media';
+import { animateScroll } from 'react-scroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const HEADER_HEIGHT = 72;
 
-const HeaderWrapper = styled.div`
+const HeaderWrapper = styled.div<{ $isHome: boolean }>`
   display: flex;
   position: fixed;
   opacity: 0;
   top: -1px;
   z-index: 5;
   min-height: ${HEADER_HEIGHT}px;
-  padding: 8px 24px;
+  padding: 8px 20px;
   justify-content: space-between;
   align-items: center;
   width: 100%;
@@ -26,6 +31,16 @@ const HeaderWrapper = styled.div`
   transform: none;
   background-color: ${({ theme }) => theme.colors.bg.defaultTrans};
   backdrop-filter: ${({ theme }) => theme.filters.backdrop};
+
+  ${({ $isHome }) =>
+    !$isHome &&
+    css`
+      opacity: 1;
+    `}
+
+  ${({ theme }) => theme.media('md')`
+    padding: 8px 24px;
+  `}
 `;
 
 const Line = styled.span<{ $isActive: boolean }>`
@@ -92,23 +107,47 @@ const LogoMobile = styled(Image)`
   aspect-ratio: 16/9;
 `;
 
+const DesktopLinkContainer = styled(LinkContainer)`
+  display: none;
+  ${({ theme }) => theme.media('md')`
+    display: flex;
+  `}
+`;
+
 const Header: React.FC = () => {
   const { open, setOpen } = useSidebar((state) => state);
+  const router = useRouter();
+
+  const isHome = router.pathname === '';
+  const isDesktop = useMedia(Breakpoints.sm);
 
   return (
-    <HeaderWrapper aria-label="Mobile header" id="header">
+    <HeaderWrapper aria-label="Header" id="header" $isHome={isHome}>
       <LogoMobile
         src={Logo.src}
         width={Logo.width / 9}
         height={Logo.height / 9}
         sizes="(max-width: 768px) 100vw"
         alt="Logo Mobile"
+        onClick={() => {
+          animateScroll.scrollTo(0, { smooth: true, duration: 800 });
+          router.replace('/');
+        }}
       />
       <Navigation>
         <div>Item 1</div>
         <div>Item 2</div>
       </Navigation>
-
+      {!isHome && isDesktop && (
+        <Image
+          src={Logo.src}
+          width={Logo.width / 4.5}
+          height={Logo.height / 4.5}
+          sizes="(max-width: 768px) 100vw"
+          alt="Logo"
+        />
+      )}
+      <DesktopLinkContainer />
       <BurgerMenu onClick={setOpen} id="burger-menu">
         <Line $isActive={open} />
         <Line $isActive={open} />
