@@ -55,11 +55,6 @@ const NavigationItem = styled.button<{ $active?: boolean }>`
   `}
 `;
 
-type Props = {
-  className?: string;
-  onClick?: () => void;
-};
-
 export function scrollToSection(target: NavTarget, mainTimeline?: gsap.core.Timeline | null) {
   const st = mainTimeline?.scrollTrigger;
 
@@ -81,6 +76,11 @@ export function scrollToSection(target: NavTarget, mainTimeline?: gsap.core.Time
     ease: 'power2.out',
   });
 }
+
+type Props = {
+  className?: string;
+  onClick?: () => void;
+};
 
 const Navigation: FC<Props> = ({ className, onClick }) => {
   const mainTimeline = useHomeTimelineStore((state) => state.mainTimeline);

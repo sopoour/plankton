@@ -112,9 +112,9 @@ const DesktopLinkContainer = styled(LinkContainer)`
 `;
 
 export const NavigationDesktop = styled(Navigation)`
-  display: none;
+  display: none !important;
   ${({ theme }) => theme.media('sm')`
-    display: flex;
+    display: flex !important;
   `}
 `;
 
