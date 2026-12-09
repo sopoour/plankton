@@ -3,8 +3,14 @@ import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import rehypeRaw from 'rehype-raw';
 import { FC } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { header, text } from '@app/styles/fonts/fonts';
+
+const breakWords = css`
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  hyphens: auto;
+`;
 
 const MarkdownSettings = styled.div`
   color: ${({ theme }) => theme.colors.fg.default};
@@ -18,7 +24,7 @@ const MarkdownSettings = styled.div`
   }
 
   a {
-    color: ${({ theme }) => theme.colors.accent.lila};
+    color: ${({ theme }) => theme.colors.accent.green};
     text-decoration: none;
 
     &:hover {
@@ -28,6 +34,8 @@ const MarkdownSettings = styled.div`
 
   p {
     font-size: 16px;
+    ${breakWords};
+    text-align: justify;
 
     ${({ theme }) => theme.media('sm')`
         font-size: 20px;
@@ -38,6 +46,7 @@ const MarkdownSettings = styled.div`
     font-size: 36px;
     font-family: ${header.style.fontFamily}, sans-serif;
     font-weight: 300;
+    ${breakWords};
 
     ${({ theme }) => theme.media('sm')`
         font-size: 28px;
@@ -48,6 +57,7 @@ const MarkdownSettings = styled.div`
     font-family: ${header.style.fontFamily};
     font-size: 32px;
     font-weight: 300;
+    ${breakWords};
 
     ${({ theme }) => theme.media('sm')`
         font-size: 56px;

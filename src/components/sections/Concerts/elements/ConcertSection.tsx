@@ -61,26 +61,18 @@ const ButtonContainer = styled.span`
 
 type Props = {
   title: string;
-  subTitle?: string;
   concerts?: Konzert[];
   shownEventsNumber?: number;
   pastConcerts?: boolean;
 };
 
-const ConcertSection: FC<Props> = ({
-  title,
-  subTitle,
-  concerts,
-  shownEventsNumber = 2,
-  pastConcerts,
-}) => {
+const ConcertSection: FC<Props> = ({ title, concerts, shownEventsNumber = 2, pastConcerts }) => {
   const [showAll, setShowAll] = useState<boolean>(false);
   const visibleShows = showAll ? concerts : concerts?.slice(0, shownEventsNumber);
 
   return (
     <SectionContainer>
       <TitleContainer>
-        {subTitle && <SectionHeader>{subTitle}</SectionHeader>}
         <Typography
           as="h3"
           type={header.style.fontFamily}

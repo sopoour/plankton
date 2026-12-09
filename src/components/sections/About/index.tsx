@@ -107,6 +107,7 @@ const About: FC = () => {
         justifyContent: 'center',
         position: 'relative',
       }}
+      id="about"
     >
       <BackgroundImageWrapper>
         <ContentfulImage

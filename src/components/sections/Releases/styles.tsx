@@ -63,12 +63,13 @@ export const Carousel = styled.div`
 `;
 
 export const ProjectSection = styled(Section)`
-  gap: 36px !important;
+  gap: 48px;
   align-items: center;
   padding: 0;
   justify-content: center;
   @media only screen and (max-width: ${Breakpoints.xs}px) {
     height: 100%;
-    padding-bottom: 64px;
+    padding: 40px 0;
+    gap: 36px;
   }
 `;

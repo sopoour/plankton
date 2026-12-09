@@ -9,25 +9,32 @@ import MaxWidthContainer from '@app/components/MaxWidthContainer';
 import { normalizeDate } from '@app/utils/formatDate';
 import ConcertSection from './elements/ConcertSection';
 import { flexColumn } from '@app/styles/mixins';
+import SectionHeader from '@app/components/SectionHeader';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ConcertsWrapper = styled.section`
+  display: flex;
   top: 0;
   width: 100%;
   z-index: 4; /* Höherer Z-Index als die vorherigen Sektionen */
   background-color: ${({ theme }) => theme.colors.bg.default};
-  padding: 40px 0 0 0;
-  min-height: 100vh;
+  padding: 40px 0;
+  min-height: unset;
   box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.9);
+
+  ${({ theme }) => theme.media('sm')`
+        min-height: 100vh;
+      `}
 `;
 
 const MaxWidth = styled(MaxWidthContainer)`
   ${flexColumn};
-  gap: 48px;
+  gap: 36px;
 
   ${({ theme }) => theme.media('sm')`
-        gap: 72px;
+        gap: 48px;
+          justify-content: center;
       `}
 `;
 
@@ -45,12 +52,13 @@ const Concerts: FC = () => {
     ?.sort((a, b) => normalizeDate(b.datum).getTime() - normalizeDate(a.datum).getTime());
 
   return (
-    <ConcertsWrapper id="concerts">
+    <ConcertsWrapper id="konzerte">
       <MaxWidth>
+        <SectionHeader style={{ textAlign: 'center' }}>&#47;&#47; konzerte</SectionHeader>
         {upcomingShows && upcomingShows?.length > 0 && (
           <ConcertSection
             title={'Kommende Shows'}
-            subTitle={`// Konzerte`}
+
             concerts={upcomingShows}
             shownEventsNumber={4}
           />
