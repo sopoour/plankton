@@ -39,7 +39,7 @@ const HeaderWrapper = styled.div<{ $isHome: boolean }>`
           opacity: 0;
         `
       : css`
-          opacity: 1;
+          opacity: 1 !important;
         `}
 
   ${({ theme }) => theme.media('md')`
@@ -149,6 +149,7 @@ const Header: React.FC = () => {
           style={{ cursor: 'pointer' }}
           onClick={() => {
             animateScroll.scrollTo(0, { smooth: true, duration: 800 });
+            gsap.set('#header', { opacity: 0 });
             router.replace('/');
           }}
         />
