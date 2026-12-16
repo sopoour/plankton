@@ -32,7 +32,7 @@ const OuterWrapper = styled.div`
   z-index: 1;
 
   ${(props) => props.theme.media('sm')`
-    height: 350vh; // give the area room to scroll at least twice of a section
+    height: 450vh; // give the area room to scroll at least twice of a section
   `}
 `;
 
@@ -105,9 +105,22 @@ const Home: NextPage = () => {
           )
           .addLabel('about')
           .to('#textContainer', { y: -120, autoAlpha: 0, duration: 1, ease: 'power2.out' })
-
-          // VIDEOS
           .to('#bgImg', { filter: 'brightness(0.3) blur(8px)', scale: 0.7, duration: 1 })
+          .fromTo(
+            '#team',
+            {
+              autoAlpha: 0,
+              scale: 0,
+            },
+            {
+              autoAlpha: 1,
+              scale: 1,
+              duration: 1,
+              ease: 'power2.out',
+            },
+          )
+          .to('#team', { x: 150, autoAlpha: 0, duration: 1, ease: 'power2.out' })
+          // VIDEOS
 
           .fromTo(
             '#videos-header',
