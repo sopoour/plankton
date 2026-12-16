@@ -17,29 +17,9 @@ import { useMedia } from '@app/hooks/useMedia';
 import { Breakpoints } from '@app/styles/media';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import useHeroAnimation from './hooks/useHeroAnimation';
+import applyMute from './utils/applyMute';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const applyMuteState = (muted: boolean, videoEl: HTMLVideoElement | null) => {
-  if (!videoEl) return;
-
-  videoEl.muted = muted;
-
-  // Video-Helligkeit anpassen
-  gsap.to(videoEl, {
-    filter: muted ? 'brightness(0.5)' : 'brightness(1)',
-    duration: 0.8,
-    ease: 'power2.inOut',
-  });
-
-  // Intro-Text ein-/ausblenden
-  gsap.to('#intro', {
-    opacity: muted ? 1 : 0,
-    pointerEvents: muted ? 'auto' : 'none',
-    duration: 0.8,
-    ease: 'power2.inOut',
-  });
-};
 
 const Hero: FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -63,7 +43,7 @@ const Hero: FC = () => {
     if (!videoRef.current) return;
     const nextMuteState = !isMuted;
     setIsMuted(nextMuteState);
-    applyMuteState(nextMuteState, videoRef.current);
+    applyMute(nextMuteState, videoRef.current);
   };
 
   useEffect(() => {
@@ -71,14 +51,13 @@ const Hero: FC = () => {
     const trigger = ScrollTrigger.create({
       trigger: '#hero-section',
       start: 'top top',
-      end: 'bottom top',
+      end: '8% top',
       onUpdate: (self) => {
         const video = videoRef.current;
         // Hier prüfen wir dynamisch zum Scroll-Zeitpunkt!
         if (self.scroll() > 50 && video && !video.muted) {
-          video.muted = true;
           setIsMuted(true);
-          applyMuteState(true, video);
+          applyMute(true, video);
         }
       },
     });
