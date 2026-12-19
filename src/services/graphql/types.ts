@@ -191,6 +191,8 @@ export type AssetLinkingCollections = {
   generellCursorCollection?: Maybe<GenerellCursorCollection>;
   releaseCollection?: Maybe<ReleaseCollection>;
   releaseCursorCollection?: Maybe<ReleaseCursorCollection>;
+  teamCollection?: Maybe<TeamCollection>;
+  teamCursorCollection?: Maybe<TeamCursorCollection>;
 };
 
 
@@ -242,6 +244,25 @@ export type AssetLinkingCollectionsReleaseCollectionArgs = {
 
 
 export type AssetLinkingCollectionsReleaseCursorCollectionArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  pageNext?: InputMaybe<Scalars['String']['input']>;
+  pagePrev?: InputMaybe<Scalars['String']['input']>;
+  preview?: InputMaybe<Scalars['Boolean']['input']>;
+  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type AssetLinkingCollectionsTeamCollectionArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  preview?: InputMaybe<Scalars['Boolean']['input']>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type AssetLinkingCollectionsTeamCursorCollectionArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
   locale?: InputMaybe<Scalars['String']['input']>;
   pageNext?: InputMaybe<Scalars['String']['input']>;
@@ -366,7 +387,6 @@ export type Generell = Entry & _Node & {
   about?: Maybe<Scalars['String']['output']>;
   aboutBild?: Maybe<Asset>;
   aboutBildMobile?: Maybe<Asset>;
-  aboutTag?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
   contentfulMetadata: ContentfulMetadata;
   datenschutz?: Maybe<Scalars['String']['output']>;
   heroVideo?: Maybe<Asset>;
@@ -398,13 +418,6 @@ export type GenerellAboutBildArgs = {
 export type GenerellAboutBildMobileArgs = {
   locale?: InputMaybe<Scalars['String']['input']>;
   preview?: InputMaybe<Scalars['Boolean']['input']>;
-  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
-};
-
-
-/** [See type definition](https://app.contentful.com/spaces/robuchbniafj/content_types/generell) */
-export type GenerellAboutTagArgs = {
-  locale?: InputMaybe<Scalars['String']['input']>;
   useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
@@ -478,10 +491,6 @@ export type GenerellFilter = {
   about?: InputMaybe<Scalars['String']['input']>;
   aboutBildMobile_exists?: InputMaybe<Scalars['Boolean']['input']>;
   aboutBild_exists?: InputMaybe<Scalars['Boolean']['input']>;
-  aboutTag_contains_all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  aboutTag_contains_none?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  aboutTag_contains_some?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  aboutTag_exists?: InputMaybe<Scalars['Boolean']['input']>;
   about_contains?: InputMaybe<Scalars['String']['input']>;
   about_exists?: InputMaybe<Scalars['Boolean']['input']>;
   about_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
@@ -839,6 +848,9 @@ export type Query = {
   release?: Maybe<Release>;
   releaseCollection?: Maybe<ReleaseCollection>;
   releaseCursorCollection?: Maybe<ReleaseCursorCollection>;
+  team?: Maybe<Team>;
+  teamCollection?: Maybe<TeamCollection>;
+  teamCursorCollection?: Maybe<TeamCursorCollection>;
   video?: Maybe<Video>;
   videoCollection?: Maybe<VideoCollection>;
   videoCursorCollection?: Maybe<VideoCursorCollection>;
@@ -1005,6 +1017,37 @@ export type QueryReleaseCursorCollectionArgs = {
   preview?: InputMaybe<Scalars['Boolean']['input']>;
   useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
   where?: InputMaybe<ReleaseFilter>;
+};
+
+
+export type QueryTeamArgs = {
+  id: Scalars['String']['input'];
+  locale?: InputMaybe<Scalars['String']['input']>;
+  preview?: InputMaybe<Scalars['Boolean']['input']>;
+  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryTeamCollectionArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  order?: InputMaybe<Array<InputMaybe<TeamOrder>>>;
+  preview?: InputMaybe<Scalars['Boolean']['input']>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<TeamFilter>;
+};
+
+
+export type QueryTeamCursorCollectionArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  order?: InputMaybe<Array<InputMaybe<TeamOrder>>>;
+  pageNext?: InputMaybe<Scalars['String']['input']>;
+  pagePrev?: InputMaybe<Scalars['String']['input']>;
+  preview?: InputMaybe<Scalars['Boolean']['input']>;
+  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<TeamFilter>;
 };
 
 
@@ -1241,6 +1284,140 @@ export type TaxonomyConcept = {
   __typename?: 'TaxonomyConcept';
   id?: Maybe<Scalars['String']['output']>;
 };
+
+/** [See type definition](https://app.contentful.com/spaces/robuchbniafj/content_types/team) */
+export type Team = Entry & _Node & {
+  __typename?: 'Team';
+  _id: Scalars['ID']['output'];
+  beschreibung?: Maybe<Scalars['String']['output']>;
+  contentfulMetadata: ContentfulMetadata;
+  linkedFrom?: Maybe<TeamLinkingCollections>;
+  name?: Maybe<Scalars['String']['output']>;
+  order?: Maybe<Scalars['Int']['output']>;
+  profilbild?: Maybe<Asset>;
+  sys: Sys;
+};
+
+
+/** [See type definition](https://app.contentful.com/spaces/robuchbniafj/content_types/team) */
+export type TeamBeschreibungArgs = {
+  locale?: InputMaybe<Scalars['String']['input']>;
+  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+/** [See type definition](https://app.contentful.com/spaces/robuchbniafj/content_types/team) */
+export type TeamLinkedFromArgs = {
+  allowedLocales?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+/** [See type definition](https://app.contentful.com/spaces/robuchbniafj/content_types/team) */
+export type TeamNameArgs = {
+  locale?: InputMaybe<Scalars['String']['input']>;
+  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+/** [See type definition](https://app.contentful.com/spaces/robuchbniafj/content_types/team) */
+export type TeamOrderArgs = {
+  locale?: InputMaybe<Scalars['String']['input']>;
+  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+/** [See type definition](https://app.contentful.com/spaces/robuchbniafj/content_types/team) */
+export type TeamProfilbildArgs = {
+  locale?: InputMaybe<Scalars['String']['input']>;
+  preview?: InputMaybe<Scalars['Boolean']['input']>;
+  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type TeamCollection = {
+  __typename?: 'TeamCollection';
+  items: Array<Maybe<Team>>;
+  limit: Scalars['Int']['output'];
+  skip: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type TeamCursorCollection = {
+  __typename?: 'TeamCursorCollection';
+  items: Array<Maybe<Team>>;
+  limit: Scalars['Int']['output'];
+  pages: CursorPages;
+};
+
+export type TeamFilter = {
+  AND?: InputMaybe<Array<InputMaybe<TeamFilter>>>;
+  OR?: InputMaybe<Array<InputMaybe<TeamFilter>>>;
+  beschreibung?: InputMaybe<Scalars['String']['input']>;
+  beschreibung_contains?: InputMaybe<Scalars['String']['input']>;
+  beschreibung_exists?: InputMaybe<Scalars['Boolean']['input']>;
+  beschreibung_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  beschreibung_not?: InputMaybe<Scalars['String']['input']>;
+  beschreibung_not_contains?: InputMaybe<Scalars['String']['input']>;
+  beschreibung_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contentfulMetadata?: InputMaybe<ContentfulMetadataFilter>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  name_contains?: InputMaybe<Scalars['String']['input']>;
+  name_exists?: InputMaybe<Scalars['Boolean']['input']>;
+  name_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  name_not?: InputMaybe<Scalars['String']['input']>;
+  name_not_contains?: InputMaybe<Scalars['String']['input']>;
+  name_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  order?: InputMaybe<Scalars['Int']['input']>;
+  order_exists?: InputMaybe<Scalars['Boolean']['input']>;
+  order_gt?: InputMaybe<Scalars['Int']['input']>;
+  order_gte?: InputMaybe<Scalars['Int']['input']>;
+  order_in?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
+  order_lt?: InputMaybe<Scalars['Int']['input']>;
+  order_lte?: InputMaybe<Scalars['Int']['input']>;
+  order_not?: InputMaybe<Scalars['Int']['input']>;
+  order_not_in?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
+  profilbild_exists?: InputMaybe<Scalars['Boolean']['input']>;
+  sys?: InputMaybe<SysFilter>;
+};
+
+export type TeamLinkingCollections = {
+  __typename?: 'TeamLinkingCollections';
+  entryCollection?: Maybe<EntryCollection>;
+  entryCursorCollection?: Maybe<EntryCursorCollection>;
+};
+
+
+export type TeamLinkingCollectionsEntryCollectionArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  preview?: InputMaybe<Scalars['Boolean']['input']>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type TeamLinkingCollectionsEntryCursorCollectionArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  pageNext?: InputMaybe<Scalars['String']['input']>;
+  pagePrev?: InputMaybe<Scalars['String']['input']>;
+  preview?: InputMaybe<Scalars['Boolean']['input']>;
+  useFallbackLocale?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export enum TeamOrder {
+  NameAsc = 'name_ASC',
+  NameDesc = 'name_DESC',
+  OrderAsc = 'order_ASC',
+  OrderDesc = 'order_DESC',
+  SysFirstPublishedAtAsc = 'sys_firstPublishedAt_ASC',
+  SysFirstPublishedAtDesc = 'sys_firstPublishedAt_DESC',
+  SysIdAsc = 'sys_id_ASC',
+  SysIdDesc = 'sys_id_DESC',
+  SysPublishedAtAsc = 'sys_publishedAt_ASC',
+  SysPublishedAtDesc = 'sys_publishedAt_DESC',
+  SysPublishedVersionAsc = 'sys_publishedVersion_ASC',
+  SysPublishedVersionDesc = 'sys_publishedVersion_DESC'
+}
 
 export type TimelineFilterInput = {
   /** Preview content starting from a given release date */
