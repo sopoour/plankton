@@ -1,4 +1,4 @@
-'use client';
+// Component based on React Bits (modified by Fio Auer): https://reactbits.dev/components/accordion-gallery
 
 import {
   useRef,
