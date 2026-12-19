@@ -10,7 +10,10 @@ import MarkdownConfig from '@app/components/MarkdownConfig';
 import { useMedia } from '@app/hooks/useMedia';
 import { Breakpoints } from '@app/styles/media';
 import SectionHeader from '@app/components/SectionHeader';
-import AccordionGallery from '@app/components/AccordionGallery/AccordionGallery';
+import AccordionGallery, {
+  AccordionGalleryItem,
+} from '@app/components/AccordionGallery/AccordionGallery';
+import { AboutType } from '@app/types';
 gsap.registerPlugin(ScrollTrigger);
 
 const SectionContainer = styled.section`
@@ -110,41 +113,46 @@ const Markdown = styled(MarkdownConfig)`
 `;
 
 const About: FC = () => {
-  const { data, isLoading } = useSWR<Generell | null>('/api/generell', fetcher);
+  const { data, isLoading } = useSWR<AboutType | null>('/api/about', fetcher);
   const isDesktop = useMedia(Breakpoints.sm);
 
-  const items = [
-    {
-      image: 'https://picsum.photos/id/1015/900/1200',
-      label: 'Canyon',
-      description: 'this is a canyon',
-    },
-    { image: 'https://picsum.photos/id/1018/900/1200', label: 'Ridgeline' },
-    { image: 'https://picsum.photos/id/1039/900/1200', label: 'Falls' },
-    { image: 'https://picsum.photos/id/1043/900/1200', label: 'Harbour' },
-    { image: 'https://picsum.photos/id/1044/900/1200', label: 'Skyline' },
-  ];
+  const items = data?.teamCollection.items
+    .sort((a, b) => (a?.order as number) - (b?.order as number))
+    .map((i) => ({
+      image: i.profilbild?.url,
+      label: i.name,
+      alt: i.name,
+      description: i.beschreibung,
+    }));
+
+  console.log(data?.teamCollection.items);
+
   return (
     <SectionContainer id="about">
       <AboutContainer>
         <BackgroundImageWrapper>
           <ContentfulImage
-            src={isDesktop ? data?.aboutBild?.url || '' : data?.aboutBildMobile?.url || ''}
+            src={
+              isDesktop
+                ? data?.generell.aboutBild?.url || ''
+                : data?.generell.aboutBildMobile?.url || ''
+            }
             alt="Plankton Performance"
             fill
+            style={{ objectPosition: 'center 3%' }}
             sizes="(max-width: 768px) 100vw"
             id="bgImg"
           />
         </BackgroundImageWrapper>
         <ContentOverlay id="textContainer">
           <SectionHeader>&#47;&#47; ABOUT_US</SectionHeader>
-          <Markdown content={data?.about as string} />
+          <Markdown content={data?.generell.about as string} />
         </ContentOverlay>
       </AboutContainer>
 
       <AccordionGalleryContainer id="team">
         <AccordionGallery
-          items={items}
+          items={items as AccordionGalleryItem[]}
           defaultIndex={0}
           expandRatio={0.52}
           trigger="hover"

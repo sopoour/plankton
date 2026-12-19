@@ -105,21 +105,21 @@ const Home: NextPage = () => {
           )
           .addLabel('about')
           .to('#textContainer', { y: -120, autoAlpha: 0, duration: 1, ease: 'power2.out' })
-          .to('#bgImg', { filter: 'brightness(0.3) blur(8px)', scale: 0.7, duration: 1 })
           .fromTo(
             '#team',
             {
               autoAlpha: 0,
-              scale: 0,
+              y: 120,
             },
             {
               autoAlpha: 1,
-              scale: 1,
+              y: 0,
               duration: 1,
               ease: 'power2.out',
             },
           )
-          .to('#team', { x: 150, autoAlpha: 0, duration: 1, ease: 'power2.out' })
+          .to('#team', { scale: 0.5, autoAlpha: 0, duration: 1, ease: 'power2.out' })
+          .to('#bgImg', { filter: 'brightness(0.3) blur(8px)', scale: 0.7, duration: 0.7 }, '-=1')
           // VIDEOS
 
           .fromTo(
