@@ -33,12 +33,13 @@ const NavigationItem = styled.button<{ $active?: boolean }>`
   background: none;
   border: none;
   padding: 0;
-  font-size: 16px;
+  font-size: 14px;
   font-family: ${subheader.style.fontFamily};
   ${fastTransition};
-  font-weight: 600;
+  font-weight: 300;
   color: ${({ theme, $active }) => ($active ? theme.colors.accent.green : theme.colors.fg.default)};
   transform: ${({ $active }) => ($active ? 'scale(1.1)' : 'scale(1)')};
+  text-transform: uppercase;
   cursor: pointer;
 
   &:hover {
